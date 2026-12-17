@@ -27,9 +27,9 @@ class eval_vol:
             flip=''
         if args.method == 'dpc':
             assert args.kmeans is not None and args.dfk is not None
-            subprocess.call(['bash', script_path, args.resdir, str(args.N), args.method, str(args.num), str(args.apix), args.masks, str(args.kmeans), str(args.dfk), flip])
+            subprocess.run(['bash', script_path, args.resdir, str(args.N), args.method, str(args.num), str(args.apix), args.masks, str(args.kmeans), str(args.dfk), flip], check=True)
         else:
-            subprocess.call(['bash', script_path, args.resdir, str(args.N), args.method, str(args.num), str(args.apix), str(args.num_bodies), flip])
+            subprocess.run(['bash', script_path, args.resdir, str(args.N), args.method, str(args.num), str(args.apix), str(args.num_bodies), flip], check=True)
 
 class analyze:
     @classmethod
@@ -51,7 +51,7 @@ class analyze:
         if args.skip_umap:
             cmd.append('--skip-umap')
         cmd.extend(['--umap-cores', str(args.umap_cores)])
-        subprocess.call(cmd)
+        subprocess.run(cmd, check=True)
 
 class parse_pose:
     @classmethod
@@ -68,9 +68,9 @@ class parse_pose:
     def main(cls, args):
         script_path = os.path.join(os.path.dirname(__file__), 'parse_pose.sh')
         if args.relion31:
-            subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.resdir, str(args.N), str(args.kmeans), '--relion31'])
+            subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.resdir, str(args.N), str(args.kmeans), '--relion31'], check=True)
         else:
-            subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.resdir, str(args.N), str(args.kmeans),])
+            subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.resdir, str(args.N), str(args.kmeans),], check=True)
 
 class create_mask:
     @classmethod
@@ -120,7 +120,7 @@ class create_mask:
                         str(args.sphere_center[0]),
                         str(args.sphere_center[1]),
                         str(args.sphere_center[2])])
-        subprocess.call(cmd)
+        subprocess.run(cmd, check=True)
 
 class prepare:
     @classmethod
@@ -134,9 +134,9 @@ class prepare:
     def main(cls, args):
         script_path = os.path.join(os.path.dirname(__file__), 'prepare.sh')
         if args.relion31:
-            subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), '--relion31'])
+            subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), '--relion31'], check=True)
         else:
-            subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix),])
+            subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix),], check=True)
 
 class prepare_multi:
     @classmethod
@@ -156,11 +156,11 @@ class prepare_multi:
         script_path = os.path.join(os.path.dirname(__file__), 'prepare_multi.sh')
         if args.relion31:
             if args.volumes:
-                subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--volumes ' + args.volumes, '--outmasks ' + args.outmasks, '--relion31',])
+                subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--volumes ' + args.volumes, '--outmasks ' + args.outmasks, '--relion31',], check=True)
             else:
-                subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '', '--outmasks ' + args.outmasks, '--relion31'])
+                subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '', '--outmasks ' + args.outmasks, '--relion31'], check=True)
         else:
             if args.volumes:
-                subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--volumes ' + args.volumes, '--outmasks ' + args.outmasks,])
+                subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--volumes ' + args.volumes, '--outmasks ' + args.outmasks,], check=True)
             else:
-                subprocess.call(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--outmasks ' + args.outmasks,])
+                subprocess.run(['bash', script_path, args.starfile, str(args.D), str(args.apix), args.masks, str(args.numb), '--outmasks ' + args.outmasks,], check=True)

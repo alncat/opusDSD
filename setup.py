@@ -38,7 +38,8 @@ PACKAGE_DATA = {
                 'data/*.star',
                 'data/*.mrcs',
                 'data/*.txt'],
-    'opusdsd': ['analysis_scripts/*']
+    'cryodrgn': ['*.json', 'templates/*.ipynb'],
+    'analysis_scripts': ['*.sh'],
 }
 
 PACKAGE_DIR = {}
